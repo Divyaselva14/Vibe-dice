@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibe Dice — Chennai Vintage Map MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="postcard-header">
+        <p class="stamp">Chennai Only · 18+</p>
+        <h1>Vibe Dice</h1>
+        <p class="subtitle">Find your event companion, postcard-style.</p>
+      </header>
+
+      <section id="onboarding" class="screen active" aria-labelledby="onboarding-title">
+        <h2 id="onboarding-title">1) Onboard & Authenticate</h2>
+        <p class="motif">✶ Kolam lines · ☕ Filter coffee cues · 🌊 Marina wave texture</p>
+        <button id="googleAuthBtn" class="btn secondary">Sign in with Google (mock)</button>
+        <p id="googleStatus" class="status">Not authenticated</p>
+
+        <form id="onboardingForm" novalidate>
+          <label>Name <input name="name" required /></label>
+          <label>
+            Age range
+            <select name="ageRange" required>
+              <option value="">Select</option>
+              <option>18-24</option>
+              <option>25-34</option>
+              <option>35-44</option>
+              <option>45+</option>
+            </select>
+          </label>
+          <label>
+            Gender
+            <select name="gender" required>
+              <option value="">Select</option>
+              <option>Woman</option>
+              <option>Man</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </label>
+          <label>
+            Preferred language
+            <select name="language" required>
+              <option value="">Select</option>
+              <option>Tamil</option>
+              <option>English</option>
+              <option>Tanglish</option>
+            </select>
+          </label>
+          <label>
+            Chennai locality
+            <select name="locality" required id="localitySelect"></select>
+          </label>
+          <button class="btn primary" type="submit">Continue to preferences</button>
+        </form>
+      </section>
+
+      <section id="preferences" class="screen" aria-labelledby="preferences-title">
+        <h2 id="preferences-title">2) Set Preferences</h2>
+        <form id="preferencesForm" novalidate>
+          <label>
+            Activity type
+            <select name="activityType" required>
+              <option value="">Select</option>
+              <option>Live Music</option>
+              <option>Stand-up Comedy</option>
+              <option>Art & Culture</option>
+              <option>Workshop</option>
+              <option>Food Trail</option>
+            </select>
+          </label>
+          <label>
+            Budget band
+            <select name="budgetBand" required>
+              <option value="">Select</option>
+              <option>₹0-500</option>
+              <option>₹500-1200</option>
+              <option>₹1200+</option>
+            </select>
+          </label>
+          <label>
+            Gender preference
+            <select name="genderPreference" required>
+              <option value="">Select</option>
+              <option>Any</option>
+              <option>Women-only group</option>
+              <option>Men-only group</option>
+              <option>Mixed with verified hosts</option>
+            </select>
+          </label>
+          <div class="row">
+            <button class="btn secondary" type="button" data-back="onboarding">Back</button>
+            <button class="btn primary" type="submit">Open Chennai map</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="discovery" class="screen" aria-labelledby="discovery-title">
+        <h2 id="discovery-title">3) Discover on the Chennai map</h2>
+        <div class="filter-grid">
+          <label>Activity <select id="filterActivity"></select></label>
+          <label>Budget <select id="filterBudget"></select></label>
+          <button class="btn ghost" id="resetFilters" type="button">Relax filters</button>
+        </div>
+        <div id="map" class="map" role="application" aria-label="Chennai event map"></div>
+        <article id="eventCard" class="event-card hidden" aria-live="polite"></article>
+        <p id="emptyState" class="empty hidden">
+          No events matched your filters. Try widening budget or activity.
+        </p>
+      </section>
+
+      <section id="rooms" class="screen" aria-labelledby="rooms-title">
+        <h2 id="rooms-title">4) Join or Create Room</h2>
+        <div id="selectedEventSummary" class="paper"></div>
+        <div id="roomsList"></div>
+        <div class="safety-actions">
+          <button class="btn ghost" id="reportBtn" type="button">Report</button>
+          <button class="btn ghost" id="blockBtn" type="button">Block</button>
+          <button class="btn ghost" id="leaveBtn" type="button">Leave room</button>
+        </div>
+
+        <div id="chatBox" class="chat hidden">
+          <h3>Room Chat</h3>
+          <div id="chatMessages" class="messages"></div>
+          <form id="chatForm" class="row">
+            <input id="chatInput" required placeholder="Type coordination note..." />
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+          <button class="btn primary" id="toConfirmBtn" type="button">Proceed to meetup confirmation</button>
+        </div>
+      </section>
+
+      <section id="confirm" class="screen" aria-labelledby="confirm-title">
+        <h2 id="confirm-title">5) Confirm Meetup Intent</h2>
+        <ul class="paper">
+          <li>Meet only in public places.</li>
+          <li>Share your plan with a friend.</li>
+          <li>Trust your instincts and leave if uncomfortable.</li>
+        </ul>
+        <p id="confirmStatus" class="status">Not confirmed yet.</p>
+        <div class="row">
+          <button id="confirmBtn" class="btn primary" type="button">Seal & Confirm</button>
+          <button id="revokeBtn" class="btn secondary" type="button">Revoke</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
